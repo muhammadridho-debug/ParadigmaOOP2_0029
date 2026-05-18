@@ -61,3 +61,29 @@ public:
         }
     }
 };
+
+int main() 
+{
+    cout << "==================================================\n";
+    cout << "     SISTEM OTOMATISASI BANK GIBRAN JAYA\n";
+    cout << "==================================================\n\n";
+
+    // Menggunakan 1 rekening saja (contoh: Rekening Premium dengan saldo di bawah 10 juta)
+    RekeningPremium rekSatu("Andi (Premium)", 8500000);
+    
+    // Pointer base class menunjuk ke objek turunan
+    RekeningBank* akun = &rekSatu;
+
+    cout << "--- SALDO AWAL BULAN ---\n";
+    akun->tampilkanInfo();
+    cout << "\n";
+
+    cout << "--- PROSES POTONGAN ADMIN AKHIR BULAN ---\n";
+    akun->potongAdmin(); 
+    cout << "--------------------------------------------------\n\n";
+
+    cout << "--- SALDO AKHIR BULAN ---\n";
+    akun->tampilkanInfo();
+
+    return 0;
+}
