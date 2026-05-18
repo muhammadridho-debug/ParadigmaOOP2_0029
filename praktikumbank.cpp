@@ -23,3 +23,41 @@ public:
         cout << "--------------------------------------------------\n";
     }
 };
+
+class RekeningSyariah : public RekeningBank {
+public:
+    RekeningSyariah(const char* nama, long long awalSaldo) : RekeningBank(nama, awalSaldo) {}
+
+    void potongAdmin() override {
+        cout << "[Sistem] Memproses admin Syariah untuk " << namaNasabah << "...\n";
+        cout << "-> Status: Bebas biaya admin. Saldo tetap.\n";
+    }
+};
+
+// Kelas Turunan 2: Rekening Konvensional
+class RekeningKonvensional : public RekeningBank {
+public:
+    RekeningKonvensional(const char* nama, long long awalSaldo) : RekeningBank(nama, awalSaldo) {}
+
+    void potongAdmin() override {
+        cout << "[Sistem] Memproses admin Konvensional untuk " << namaNasabah << "...\n";
+        cout << "-> Status: Dipotong Rp 15.000.\n";
+        saldo -= 15000;
+    }
+};
+
+// Kelas Turunan 3: Rekening Premium
+class RekeningPremium : public RekeningBank {
+public:
+    RekeningPremium(const char* nama, long long awalSaldo) : RekeningBank(nama, awalSaldo) {}
+
+    void potongAdmin() override {
+        cout << "[Sistem] Memproses admin Premium untuk " << namaNasabah << "...\n";
+        if (saldo > 10000000) {
+            cout << "-> Status: Saldo di atas Rp 10.000.000. Bebas biaya admin.\n";
+        } else {
+            cout << "-> Status: Saldo <= Rp 10.000.000. Dipotong Rp 50.000.\n";
+            saldo -= 50000;
+        }
+    }
+};
